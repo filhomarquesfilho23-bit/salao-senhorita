@@ -1,1 +1,860 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senhorita Beleza & Bem-Estar | Jóquei - Teresina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --surface: #191614;
+      --surface-2: #24201d;
+      --gold: #d4af6a;
+      --gold-light: #ebd09b;
+      --text: #f7f4ef;
+      --muted: #b5aba0;
+      --border: rgba(212, 175, 106, 0.22);
+      --whatsapp: #25d366;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 100px;
+    }
+
+    .demo-bar {
+      background: linear-gradient(90deg, #b89149, #e6c687, #b89149);
+      color: #14110f;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      padding: 28px 20px 32px;
+      background:
+        linear-gradient(180deg, rgba(15, 13, 12, 0.55) 0%, rgba(15, 13, 12, 0.92) 75%, var(--bg) 100%),
+        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(25, 22, 20, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #b99047);
+      color: #14110f;
+      flex: 1 1 180px;
+    }
+
+    .btn-outline {
+      background: rgba(25, 22, 20, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 1 1 140px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .info-card small {
+      display: block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #14110f;
+      border-color: var(--gold);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .service-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .service-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .service-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .service-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .select-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .service-card.selected .select-btn {
+      background: var(--gold);
+      color: #14110f;
+      border-color: var(--gold);
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .stars {
+      color: #f5b942;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .location-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hours-list {
+      list-style: none;
+      margin-bottom: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      color: var(--text);
+    }
+
+    .hours-list li span:last-child {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Seção de Redes Sociais */
+    .social-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .social-section p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 16px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-instagram {
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+    }
+
+    .social-facebook {
+      background: #1877f2;
+    }
+
+    .social-tiktok {
+      background: #121212;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .social-kwai {
+      background: linear-gradient(135deg, #ff7a00, #ff4d00);
+    }
+
+    .floating-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 690px;
+      margin: 0 auto;
+      background: rgba(25, 22, 20, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+
+    .floating-info {
+      font-size: 13px;
+    }
+
+    .floating-info strong {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .floating-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #092412;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .qr-wrap {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .qr-wrap img {
+      display: block;
+      width: 200px;
+      height: 200px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 16px 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    Modelo Demonstrativo • Novo Site Oficial & Catálogo Digital
+  </div>
+
+  <header class="hero">
+    <div class="badge-rating">★ 4,9 no Google • +259 avaliações</div>
+    <h1>Senhorita <span>Beleza & Bem-Estar</span></h1>
+    <p class="hero-sub">
+      Cabelo, Unhas, Design de Sobrancelhas, Depilação e SPA no coração do Jóquei, em Teresina.
+    </p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn btn-primary">Ver Serviços e Agendar</a>
+      <button class="btn btn-outline" onclick="abrirQRCode()">QR Code do Salão</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="info-grid">
+      <div class="info-card">
+        <small>Endereço</small>
+        <p>R. Miosótis, 360 - Galeria 726, Jóquei</p>
+      </div>
+      <div class="info-card">
+        <small>Atendimento</small>
+        <p>Seg a Sáb a partir das 08h • Dom das 09h</p>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="section-header">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <span class="section-hint">Toque para selecionar</span>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="tab-btn" onclick="filtrar('cabelo', this)">Cabelo</button>
+        <button class="tab-btn" onclick="filtrar('unhas', this)">Unhas</button>
+        <button class="tab-btn" onclick="filtrar('sobrancelha', this)">Sobrancelha</button>
+        <button class="tab-btn" onclick="filtrar('depilacao', this)">Depilação</button>
+        <button class="tab-btn" onclick="filtrar('spa', this)">SPA</button>
+      </div>
+
+      <div class="services-grid" id="services-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Quem conhece, recomenda</h2>
+        <span class="section-hint">4,9 ★ no Google</span>
+      </div>
+
+      <div class="reviews-list">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Cliente verificada</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">
+            "Ambiente impecável, atendimento acolhedor e profissionais excelentes. Meu cabelo e minhas unhas sempre saem perfeitos."
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Cliente verificada</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">
+            "Localização ótima no Jóquei, espaço super organizado e pontualidade no atendimento. Recomendo de olhos fechados."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-card">
+      <h2 class="section-title" style="margin-bottom: 8px;">Onde estamos</h2>
+      <p>R. Miosótis, 360 - Galeria 726 - Jóquei, Teresina - PI, 64048-130</p>
+
+      <ul class="hours-list">
+        <li><span>Segunda a Quarta</span><span>08:00 às 19:00</span></li>
+        <li><span>Quinta a Sábado</span><span>08:00 às 20:00</span></li>
+        <li><span>Domingo</span><span>09:00 às 16:00</span></li>
+      </ul>
+
+      <div class="location-actions">
+        <a
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=R.+Miosótis,+360+-+Galeria+726+-+Jóquei,+Teresina+-+PI,+64048-130"
+        >
+          Abrir Rota no Mapa
+        </a>
+        <button class="btn btn-outline" onclick="enviarWhatsApp()">
+          Falar no WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- REDES SOCIAIS -->
+    <section class="social-section">
+      <h2 class="section-title">Acompanhe nas Redes</h2>
+      <p>Veja resultados reais, novidades e promoções do salão.</p>
+      <div class="social-grid">
+        <a class="social-btn social-instagram" href="https://instagram.com/senhorita.the" target="_blank" rel="noopener">
+          Instagram
+        </a>
+        <a class="social-btn social-facebook" href="https://facebook.com/" target="_blank" rel="noopener">
+          Facebook
+        </a>
+        <a class="social-btn social-tiktok" href="https://tiktok.com/" target="_blank" rel="noopener">
+          TikTok
+        </a>
+        <a class="social-btn social-kwai" href="https://kwai.com/" target="_blank" rel="noopener">
+          Kwai
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Senhorita Beleza & Bem-Estar • Jóquei, Teresina - PI
+  </footer>
+
+  <div class="floating-bar">
+    <div class="floating-info">
+      <strong id="contador-titulo">Agendamento rápido</strong>
+      <span id="contador-sub">Selecione serviços ou chame direto</span>
+    </div>
+    <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+      Agendar no WhatsApp
+    </button>
+  </div>
+
+  <div class="modal-backdrop" id="qr-modal" onclick="fecharQRCode(event)">
+    <div class="modal-box">
+      <h3>QR Code do Catálogo</h3>
+      <p>Ideal para colocar na recepção, espelhos ou sacolas do salão.</p>
+      <div class="qr-wrap">
+        <img id="qr-img" src="" alt="QR Code do Catálogo" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="fecharQRCode()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_SALAO = "5586999999999";
+
+    const servicos = [
+      {
+        id: 1,
+        categoria: "cabelo",
+        categoriaLabel: "Cabelo",
+        nome: "Corte Feminino + Escova",
+        desc: "Corte personalizado com lavagem, hidratação leve e escova modelada.",
+        preco: "Consultar valor",
+        img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        categoria: "cabelo",
+        categoriaLabel: "Cabelo",
+        nome: "Mechas & Iluminação",
+        desc: "Técnicas modernas com proteção dos fios e tratamento pós-química.",
+        preco: "Sob avaliação",
+        img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        categoria: "unhas",
+        categoriaLabel: "Unhas",
+        nome: "Manicure & Pedicure",
+        desc: "Cutilagem cuidadosa, esmaltação tradicional ou em gel com acabamento impecável.",
+        preco: "Consultar valor",
+        img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        categoria: "sobrancelha",
+        categoriaLabel: "Sobrancelha",
+        nome: "Design de Sobrancelhas",
+        desc: "Mapeamento facial para valorizar o olhar, com opção de henna ou tintura.",
+        preco: "Consultar valor",
+        img: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        categoria: "depilacao",
+        categoriaLabel: "Depilação",
+        nome: "Depilação com Cera",
+        desc: "Atendimento higiênico e confortável com cera especial para pele sensível.",
+        preco: "Consultar valor",
+        img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        categoria: "spa",
+        categoriaLabel: "SPA",
+        nome: "Terapia Capilar & SPA Relaxante",
+        desc: "Ritual de bem-estar para revitalizar o couro cabeludo, reduzir tensão e renovar as energias.",
+        preco: "Consultar valor",
+        img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let selecionados = [];
+    let categoriaAtual = "todos";
+
+    function renderizarServicos() {
+      const grid = document.getElementById("services-grid");
+      const lista = categoriaAtual === "todos"
+        ? servicos
+        : servicos.filter(s => s.categoria === categoriaAtual);
+
+      grid.innerHTML = lista.map(s => {
+        const ativo = selecionados.includes(s.id);
+        return `
+          <article class="service-card ${ativo ? 'selected' : ''}">
+            <img class="service-img" src="${s.img}" alt="${s.nome}" loading="lazy" />
+            <div class="service-body">
+              <span class="service-cat">${s.categoriaLabel}</span>
+              <h3 class="service-name">${s.nome}</h3>
+              <p class="service-desc">${s.desc}</p>
+              <div class="service-footer">
+                <span class="service-price">${s.preco}</span>
+                <button class="select-btn" onclick="alternarServico(${s.id})">
+                  ${ativo ? '✓ Selecionado' : '+ Selecionar'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filtrar(cat, btn) {
+      categoriaAtual = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarServicos();
+    }
+
+    function alternarServico(id) {
+      if (selecionados.includes(id)) {
+        selecionados = selecionados.filter(item => item !== id);
+      } else {
+        selecionados.push(id);
+      }
+      atualizarBarra();
+      renderizarServicos();
+    }
+
+    function atualizarBarra() {
+      const titulo = document.getElementById("contador-titulo");
+      const sub = document.getElementById("contador-sub");
+
+      if (selecionados.length === 0) {
+        titulo.textContent = "Agendamento rápido";
+        sub.textContent = "Selecione serviços ou chame direto";
+      } else {
+        titulo.textContent = `${selecionados.length} serviço(s) selecionado(s)`;
+        const nomes = servicos
+          .filter(s => selecionados.includes(s.id))
+          .map(s => s.nome)
+          .join(", ");
+        sub.textContent = nomes.length > 42 ? nomes.slice(0, 42) + "..." : nomes;
+      }
+    }
+
+    function enviarWhatsApp() {
+      let texto = "Olá! Vi o site do Salão Senhorita Beleza & Bem-Estar e gostaria de agendar um horário.";
+      if (selecionados.length > 0) {
+        const lista = servicos
+          .filter(s => selecionados.includes(s.id))
+          .map(s => `• ${s.nome}`)
+          .join("\n");
+        texto = `Olá! Gostaria de verificar horários e valores para os seguintes serviços no Salão Senhorita:\n\n${lista}`;
+      }
+      const url = `https://wa.me/${WHATSAPP_SALAO}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
+    }
+
+    function abrirQRCode() {
+      const urlAtual = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://senhoritabeleza.com.br";
+      document.getElementById("qr-img").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(urlAtual)}`;
+      document.getElementById("qr-modal").classList.add("open");
+    }
+
+    function fecharQRCode(event) {
+      if (!event || event.target.id === "qr-modal") {
+        document.getElementById("qr-modal").classList.remove("open");
+      }
+    }
+
+    renderizarServicos();
+  </script>
+</body>
+</html>
